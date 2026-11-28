@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lombardia incö: notizi e approfondiment in lumbaart.">
   <title>Lombardia incö</title>
   <style>
     * { box-sizing: border-box; }
@@ -12,43 +13,105 @@
       font-family: Arial, sans-serif;
       color: #202820;
       background: #f5f6f2;
+      line-height: 1.55;
     }
     header {
       background: #173d32;
       color: white;
-      padding: 28px 7%;
+      padding: 30px 7%;
     }
     .brand {
       font-family: Georgia, serif;
-      font-size: 38px;
+      font-size: clamp(32px, 5vw, 46px);
       font-weight: bold;
     }
-    .tagline { color: #d6e5d9; margin-top: 6px; }
+    .tagline { color: #d6e5d9; margin-top: 5px; }
     nav {
       background: #245544;
       padding: 13px 7%;
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 12px 24px;
     }
-    nav a { color: white; text-decoration: none; }
-    main { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    nav a { color: white; text-decoration: none; font-size: 14px; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 1120px; margin: 34px auto; padding: 0 20px; }
     .intro {
       background: white;
       padding: 30px;
       border-radius: 12px;
       border-left: 5px solid #d5a83b;
     }
-    h1 { font-family: Georgia, serif; font-size: 30px; }
+    h1, h2 { font-family: Georgia, serif; }
+    h1 { font-size: clamp(27px, 4vw, 34px); margin: 0 0 10px; }
+    .news-heading { margin: 38px 0 18px; }
+    .news-heading h2 { margin: 0; font-size: 28px; color: #173d32; }
+    .news-heading p { color: #657168; font-size: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .filter {
+      border: 1px solid #cbd5cc;
+      background: white;
+      color: #245544;
+      padding: 8px 13px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .filter[aria-pressed="true"] {
+      background: #245544;
+      color: white;
+      border-color: #245544;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .news-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px #0000000c;
+      display: flex;
+      flex-direction: column;
+    }
+    .news-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #e6ebe5;
+    }
+    .news-content {
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-meta { color: #6b776e; font-size: 12px; margin-bottom: 8px; }
+    .news-card h3 {
+      margin: 0 0 9px;
+      color: #173d32;
+      font: bold 21px Georgia, serif;
+    }
+    .news-card p { margin: 0 0 16px; font-size: 14px; }
+    .news-source { margin-top: auto; font-size: 12px; color: #657168; }
+    .news-source a { color: #245544; font-weight: bold; }
+    .empty, .error {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      color: #59665d;
+      border: 1px dashed #cbd5cc;
+    }
     .sections {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
-      margin-top: 25px;
+      margin-top: 38px;
     }
     .section {
       background: white;
-      padding: 22px;
+      padding: 21px;
       border-radius: 10px;
       box-shadow: 0 2px 9px #0000000c;
     }
@@ -69,45 +132,65 @@
   </header>
 
   <nav>
-    <a href="#">Lombardia</a>
-    <a href="#">Milano</a>
-    <a href="#">Brianza</a>
-    <a href="#">Como e i lagh</a>
-    <a href="#">Italia</a>
-    <a href="#">Europa</a>
-    <a href="#">Mund</a>
-    <a href="#">Cultura e sport</a>
+    <a href="#lombardia">Lombardia</a>
+    <a href="#milano">Milano</a>
+    <a href="#brianza">Brianza</a>
+    <a href="#como">Como e i lagh</a>
+    <a href="#italia">Italia</a>
+    <a href="#europa">Europa</a>
+    <a href="#mund">Mund</a>
+    <a href="#cultura">Cultura e sport</a>
   </nav>
 
   <main>
     <section class="intro">
       <h1>Benvegnüü su Lombardia incö!</h1>
       <p>Un giornal digital in lumbaart, con notizi, approfondiment e curiosità da la Lombardia e dal mund.</p>
-      <p><strong>Stemm preparand la prima ediziun.</strong></p>
+      <p><strong>Un proget indipendent per dà visibilità a la lengua e a i notizi del territorii.</strong></p>
+    </section>
+
+    <section aria-labelledby="latest-title">
+      <div class="news-heading">
+        <h2 id="latest-title">Ultim notizi</h2>
+        <p>Notizi in lumbaart, con la font e i link a i articol original.</p>
+      </div>
+
+      <div class="filters" id="news-filters">
+        <button class="filter" type="button" data-category="all" aria-pressed="true">Tutt</button>
+        <button class="filter" type="button" data-category="Lombardia" aria-pressed="false">Lombardia</button>
+        <button class="filter" type="button" data-category="Italia" aria-pressed="false">Italia</button>
+        <button class="filter" type="button" data-category="Europa" aria-pressed="false">Europa</button>
+        <button class="filter" type="button" data-category="Mund" aria-pressed="false">Mund</button>
+        <button class="filter" type="button" data-category="Cultura e sport" aria-pressed="false">Cultura e sport</button>
+      </div>
+
+      <div id="news-list" class="news-grid" aria-live="polite">
+        <div class="empty">Caricament di notizi...</div>
+      </div>
     </section>
 
     <div class="sections">
-      <section class="section">
+      <section class="section" id="lombardia">
         <h2>La Lombardia</h2>
         <p>Fatt e notizi da tutt i provincii lombardi.</p>
       </section>
-      <section class="section">
+      <section class="section" id="milano">
         <h2>Milano e Brianza</h2>
         <p>Quel che süced in città e in di territorii visin.</p>
       </section>
-      <section class="section">
+      <section class="section" id="como">
         <h2>Como e i lagh</h2>
         <p>Notizi dal Lagh de Com e di territorii visin.</p>
       </section>
-      <section class="section">
+      <section class="section" id="italia">
         <h2>Italia e Europa</h2>
         <p>I principal avveniment de l'Italia e de l'Europa.</p>
       </section>
-      <section class="section">
+      <section class="section" id="mund">
         <h2>El mund</h2>
         <p>I notizi e i avveniment internazional.</p>
       </section>
-      <section class="section">
+      <section class="section" id="cultura">
         <h2>Cultura e sport</h2>
         <p>Cultura, tradizion, sport e società.</p>
       </section>
@@ -117,5 +200,107 @@
   <footer>
     Lombardia incö · Un proget indipendent in lumbaart
   </footer>
+
+  <script>
+    const newsContainer = document.getElementById('news-list');
+    const filterButtons = document.querySelectorAll('.filter');
+    let allNews = [];
+    let activeCategory = 'all';
+
+    function makeTextElement(tag, className, value) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value || '';
+      return element;
+    }
+
+    function renderNews() {
+      newsContainer.replaceChildren();
+
+      const visibleNews = activeCategory === 'all'
+        ? allNews
+        : allNews.filter(item => item.category === activeCategory);
+
+      if (!visibleNews.length) {
+        const message = allNews.length
+          ? 'Per questa seziun, al moment, ghe n’è minga de notizi.'
+          : 'I primm notizi rivarann chì quand che l’archivi sarà populà. Stemm preparand la prima ediziun.';
+        newsContainer.appendChild(makeTextElement('div', 'empty', message));
+        return;
+      }
+
+      visibleNews.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'news-card';
+
+        if (item.image && /^https:\/\//i.test(item.image)) {
+          const image = document.createElement('img');
+          image.src = item.image;
+          image.alt = item.image_alt || '';
+          image.loading = 'lazy';
+          card.appendChild(image);
+        }
+
+        const content = document.createElement('div');
+        content.className = 'news-content';
+
+        const dateText = item.date
+          ? new Date(item.date).toLocaleDateString('it-IT')
+          : '';
+
+        content.appendChild(makeTextElement(
+          'div', 'news-meta',
+          [item.category, dateText].filter(Boolean).join(' · ')
+        ));
+        content.appendChild(makeTextElement('h3', '', item.title));
+        content.appendChild(makeTextElement('p', '', item.summary));
+
+        const source = document.createElement('div');
+        source.className = 'news-source';
+        source.append('Font: ');
+
+        if (item.source_url && /^https?:\/\//i.test(item.source_url)) {
+          const link = document.createElement('a');
+          link.href = item.source_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = item.source || 'Legg l’articol original';
+          source.appendChild(link);
+        } else {
+          source.append(item.source || 'Font minga indicadaa');
+        }
+
+        content.appendChild(source);
+        card.appendChild(content);
+        newsContainer.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.category;
+        filterButtons.forEach(item => {
+          item.setAttribute('aria-pressed', String(item === button));
+        });
+        renderNews();
+      });
+    });
+
+    fetch('./data/news.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Archiv di notizi minga disponibel');
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data)) throw new Error('Formaa de l’archivi minga valida');
+        allNews = data.filter(item => item && item.title && item.summary);
+        renderNews();
+      })
+      .catch(() => {
+        newsContainer.replaceChildren(
+          makeTextElement('div', 'error', 'Al moment gh’è un problem a caricà i notizi. Torna a provà püsee tard.')
+        );
+      });
+  </script>
 </body>
 </html>
