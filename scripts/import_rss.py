@@ -18,7 +18,7 @@ def clean(value):
 
 
 def main():
-        if __import__("os").environ.get("GITHUB_EVENT_NAME") == "schedule":
+    if __import__("os").environ.get("GITHUB_EVENT_NAME") == "schedule":
         now = datetime.now(ZoneInfo("Europe/Rome"))
         if now.hour not in (9, 17):
             print("Non è l'orario previsto: salto questo controllo.")
