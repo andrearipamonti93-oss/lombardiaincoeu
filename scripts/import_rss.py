@@ -4,6 +4,8 @@ import json
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 FEED_URL = "https://ec.europa.eu/commission/presscorner/api/rss?language=it"
@@ -16,6 +18,11 @@ def clean(value):
 
 
 def main():
+        if __import__("os").environ.get("GITHUB_EVENT_NAME") == "schedule":
+        now = datetime.now(ZoneInfo("Europe/Rome"))
+        if now.hour not in (9, 17):
+            print("Non è l'orario previsto: salto questo controllo.")
+            return
     request = urllib.request.Request(
         FEED_URL,
         headers={"User-Agent": "Lombardia-incoe/1.0"}
