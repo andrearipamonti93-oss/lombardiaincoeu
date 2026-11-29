@@ -36,6 +36,7 @@ jobs:
             echo "run_pipeline=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Import news
+        if: steps.local-time.outputs.run_pipeline == 'true'
         run: python scripts/import_rss.py
 
       - name: Create news draft
