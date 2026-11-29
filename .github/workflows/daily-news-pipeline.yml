@@ -2,6 +2,8 @@ name: Daily news pipeline
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "5 7,8,15,16 * * *"
 
 permissions:
   contents: write
