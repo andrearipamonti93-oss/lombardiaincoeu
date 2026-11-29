@@ -26,7 +26,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+      - name: Check scheduled local time
+        id: local-time
+        run: |
+          HOUR=$(TZ=Europe/Rome date +%H)
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ] || [ "$HOUR" = "09" ] || [ "$HOUR" = "17" ]; then
+            echo "run_pipeline=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_pipeline=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Import news
         run: python scripts/import_rss.py
 
