@@ -1,0 +1,39 @@
+
+name: Create Instagram draft image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-image:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Generate Instagram image
+        run: python create_instagram_image.py
+
+      - name: Save generated image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add instagram/bozza.jpg
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+          else
+            git commit -m "Create Instagram draft image"
+            git push
+          fi
