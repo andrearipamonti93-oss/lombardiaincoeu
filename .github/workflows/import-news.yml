@@ -2,11 +2,8 @@
 name: Import European Commission news
 
 on:
-  schedule:
-    # Controlli per le 09:05 e le 17:05 italiane
-    - cron: "5 7,8,15,16 * * *"
   workflow_dispatch:
-
+  
 permissions:
   contents: write
 
