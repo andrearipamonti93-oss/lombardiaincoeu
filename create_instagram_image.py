@@ -40,8 +40,8 @@ def main():
         if not data.get(key):
             raise ValueError(f"Campo mancante: {key}")
 
-       image_url = "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_di_Milano%2C_visto_dal_tetto_della_stazione_centrale.jpg"
-   request = urllib.request.Request(image_url, headers={"User-Agent": "Lombardia-incoe/1.0"})
+    image_url = "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_di_Milano%2C_visto_dal_tetto_della_stazione_centrale.jpg"
+    request = urllib.request.Request(image_url, headers={"User-Agent": "Lombardia-incoe/1.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         photo = Image.open(BytesIO(response.read())).convert("RGB")
 
