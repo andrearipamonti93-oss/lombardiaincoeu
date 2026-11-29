@@ -78,7 +78,7 @@ def main():
         y += int(f.size * 1.2)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-photo.convert("RGB").save(OUTPUT, "JPEG", quality=91)
+    photo.convert("RGB").save(OUTPUT, "JPEG", quality=91)
 
     caption = (
         f"{data['titolo_lombardo']}\n\n"
