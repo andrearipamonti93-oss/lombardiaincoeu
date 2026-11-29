@@ -10,14 +10,18 @@ MODEL = "gemini-3.1-flash-lite"
 
 
 def main():
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        raise RuntimeError("Chiave GEMINI_API_KEY non trovata.")
-
     if not INPUT.exists():
         raise FileNotFoundError("File news_draft.json non trovato.")
 
     data = json.loads(INPUT.read_text(encoding="utf-8"))
+
+    if data.get("stato") == "nessuna notizia nuova":
+        print("Nessuna notizia nuova: salto la traduzione.")
+        return
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Chiave GEMINI_API_KEY non trovata.")
 
     prompt = f"""
 Sei un traduttore professionista di lombardo, con particolare attenzione
