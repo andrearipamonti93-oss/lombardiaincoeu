@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "data" / "news_draft.json"
 OUTPUT = ROOT / "instagram" / "bozza.jpg"
+CAPTION = ROOT / "instagram" / "didascalia.txt"
 SIZE = 1080
 
 
@@ -35,7 +36,7 @@ def wrap(draw, text, f, max_width):
 def main():
     data = json.loads(CONFIG.read_text(encoding="utf-8"))
 
-    required = ["titolo_lombardo", "fonte_url"]
+    required = ["titolo_lombardo", "riepilogo_lombardo", "fonte", "fonte_url"]
     for key in required:
         if not data.get(key):
             raise ValueError(f"Campo mancante: {key}")
@@ -77,8 +78,20 @@ def main():
         y += int(f.size * 1.2)
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    photo.convert("RGB").save(OUTPUT, "JPEG", quality=91)
+photo.convert("RGB").save(OUTPUT, "JPEG", quality=91)
+
+    caption = (
+        f"{data['titolo_lombardo']}\n\n"
+        f"{data['riepilogo_lombardo']}\n\n"
+        f"Font: {data['fonte']}\n"
+        f"{data['fonte_url']}\n"
+    )
+
+    CAPTION.parent.mkdir(parents=True, exist_ok=True)
+    CAPTION.write_text(caption, encoding="utf-8")
+
     print("Immagine creata:", OUTPUT)
+    print("Didascalia creata:", CAPTION)
 
 
 if __name__ == "__main__":
