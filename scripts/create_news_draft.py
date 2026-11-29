@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INBOX = ROOT / "data" / "inbox.json"
 OUTPUT = ROOT / "data" / "news_draft.json"
+NEWS = ROOT / "data" / "news.json"
 
 EXCLUDED_WORDS = (
     "speech",
@@ -44,10 +45,31 @@ def main():
         raise FileNotFoundError("Archivio delle notizie non trovato.")
 
     items = json.loads(INBOX.read_text(encoding="utf-8"))
-    candidates = [item for item in items if is_candidate(item)]
+
+published_ids = set()
+if NEWS.exists():
+    published_news = json.loads(NEWS.read_text(encoding="utf-8"))
+    published_ids = {
+        item.get("id")
+        for item in published_news
+        if isinstance(item, dict) and item.get("id")
+    }
+
+candidates = [
+    item for item in items
+    if is_candidate(item) and item.get("id") not in published_ids
+]
 
     if not candidates:
-        raise RuntimeError("Nessuna notizia adatta trovata.")
+    draft = {
+        "stato": "nessuna notizia nuova"
+    }
+    OUTPUT.write_text(
+        json.dumps(draft, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8"
+    )
+    print("Nessuna notizia nuova da pubblicare.")
+    return
 
     selected = max(
         candidates,
