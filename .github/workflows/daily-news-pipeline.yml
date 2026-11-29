@@ -40,17 +40,21 @@ jobs:
         run: python scripts/import_rss.py
 
       - name: Create news draft
+        if: steps.local-time.outputs.run_pipeline == 'true'
         run: python scripts/create_news_draft.py
 
       - name: Translate news with Gemini
+        if: steps.local-time.outputs.run_pipeline == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/translate_news.py
 
       - name: Publish news
+        if: steps.local-time.outputs.run_pipeline == 'true'
         run: python scripts/publish_news.py
 
       - name: Save updated files
+        if: steps.local-time.outputs.run_pipeline == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,13 +67,16 @@ jobs:
           fi
 
       - name: Setup Pages
+        if: steps.local-time.outputs.run_pipeline == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload website
+        if: steps.local-time.outputs.run_pipeline == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: "."
 
       - name: Deploy website
+        if: steps.local-time.outputs.run_pipeline == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
