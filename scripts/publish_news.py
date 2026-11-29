@@ -8,10 +8,10 @@ NEWS = ROOT / "data" / "news.json"
 
 def main():
     draft = json.loads(DRAFT.read_text(encoding="utf-8"))
-        if draft.get("stato") == "nessuna notizia nuova":
+
+    if draft.get("stato") == "nessuna notizia nuova":
         print("Nessuna notizia nuova: niente da pubblicare.")
         return
-
     required = [
         "id",
         "titolo_lombardo",
