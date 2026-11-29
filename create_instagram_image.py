@@ -5,7 +5,7 @@ from pathlib import Path
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "data" / "instagram_draft.json"
 OUTPUT = ROOT / "instagram" / "bozza.jpg"
 SIZE = 1080
