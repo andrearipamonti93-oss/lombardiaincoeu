@@ -6,7 +6,7 @@ from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-CONFIG = ROOT / "data" / "instagram_draft.json"
+CONFIG = ROOT / "data" / "news_draft.json"
 OUTPUT = ROOT / "instagram" / "bozza.jpg"
 SIZE = 1080
 
@@ -35,16 +35,13 @@ def wrap(draw, text, f, max_width):
 def main():
     data = json.loads(CONFIG.read_text(encoding="utf-8"))
 
-    required = ["title", "image_url", "image_credit",
-                "image_license", "source_url"]
+    required = ["titolo_lombardo", "fonte_url"]
     for key in required:
         if not data.get(key):
             raise ValueError(f"Campo mancante: {key}")
 
-    request = urllib.request.Request(
-        data["image_url"],
-        headers={"User-Agent": "Lombardia-incoe/1.0"}
-    )
+   image_url = "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_di_Milano%2C_visto_dal_tetto_della_stazione_centrale.jpg"
+request = urllib.request.Request(image_url, headers={"User-Agent": "Lombardia-incoe/1.0"})
     with urllib.request.urlopen(request, timeout=30) as response:
         photo = Image.open(BytesIO(response.read())).convert("RGB")
 
@@ -69,10 +66,10 @@ def main():
               font=font(31, True), fill="white")
 
     f = font(66, True)
-    lines = wrap(draw, data["title"], f, 960)
+    lines = wrap(draw, data["titolo_lombardo"], f, 960)
     while len(lines) > 4 and f.size > 46:
         f = font(f.size - 4, True)
-        lines = wrap(draw, data["title"], f, 960)
+        lines = wrap(draw, data["titolo_lombardo"], f, 960)
 
     y = SIZE - 75 - len(lines) * int(f.size * 1.2)
     for line in lines:
